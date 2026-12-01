@@ -1,6 +1,5 @@
-rail-project merge --catalog-template degraded --output-catalog-template degraded --merger-class-name spec_selection --merge-name select_lsst_obs_cond_1yr_allz_cardinal --selection gold --flavor cardinal data_challenge/nz_cardinal.yaml
-rail-project merge --catalog-template degraded --output-catalog-template degraded --merger-class-name spec_selection --merge-name select_lsst_obs_cond_4yr_allz_cardinal --selection gold --flavor cardinal data_challenge/nz_cardinal.yaml
+rail-project merge --catalog-template degraded --output-catalog-template degraded --merger-class-name spec_selection --merge-name select_sc_1yr_allz_cardinal --selection gold --flavor cardinal data_challenge/nz_cardinal.yaml
+rail-project merge --catalog-template degraded --output-catalog-template degraded --merger-class-name spec_selection --merge-name select_sc_4yr_allz_cardinal --selection gold --flavor cardinal data_challenge/nz_cardinal.yaml
+rail-project merge --catalog-template degraded --output-catalog-template degraded --merger-class-name spec_selection --merge-name select_sc_10yr_allz_cardinal --selection gold --flavor cardinal data_challenge/nz_cardinal.yaml
 
 
-rail-project merge --catalog-template degraded --output-catalog-template degraded --merger-class-name spec_selection --merge-name select_lsst_obs_cond_1yr_allz_cardinal --selection deep --flavor cardinal_blended data_challenge/nz_cardinal.yaml
-rail-project merge --catalog-template degraded --output-catalog-template degraded --merger-class-name spec_selection --merge-name select_lsst_obs_cond_4yr_allz_cardinal --selection deep --flavor cardinal_blended data_challenge/nz_cardinal.yaml
