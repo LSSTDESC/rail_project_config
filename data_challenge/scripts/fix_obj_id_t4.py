@@ -20,7 +20,7 @@ for f in files:
     for k, v in tt.items():
         tt[k] = np.where(np.isinf(v), np.nan, v)
     tt['object_id'] = (10_000_000*tt['hpx_idx'] + tt['group_id']).to_numpy().astype(int)
-    
+    tt.index = range(0, 0 + len(tt))
     print(f)
     tables_io.write(tt, f)
 
