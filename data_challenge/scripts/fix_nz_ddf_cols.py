@@ -16,8 +16,10 @@ def fix_nz_ddf_cols(files: list[str]) -> None:
                 tt[specz] = tt[specz].astype(bool)
         tt['redshift'] = np.where(has_specz, tt['redshift'], np.nan)
         tt['COSMOS'] = tt['COSMOS'].astype(bool)
-        tt['redshift_manyband'] = tt.pop('redshift_manyband_cosmos')
-        tt.pop('redshift_manyband_rubin+roman')               
+        if 'redshift_manyband_cosmos' in tt:
+            tt['redshift_manyband'] = tt.pop('redshift_manyband_cosmos')
+        if 'redshift_manyband_rubin+roman' in tt:
+            tt.pop('redshift_manyband_rubin+roman')               
 
         print(f)
         tables_io.write(tt, f)
