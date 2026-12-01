@@ -4,7 +4,7 @@ Name: survey_coord
 
 # Catalog definitions
 CatalogLib:
-  - "${RAIL_PROJECT_CONFIG_DIR}/data_challenge/catalogs.yaml"
+  - "${RAIL_PROJECT_CONFIG_DIR}/survey_coord/catalogs.yaml"
 
 
 # Templates for various paths
