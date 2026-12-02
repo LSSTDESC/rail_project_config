@@ -44,22 +44,22 @@ Catalogs:
 Files:
   - FileTemplate:
       name: sc_1yr_ddf
-      path_template: "{catalogs_dir}/public/{project}_sc_1yr_ddf_{label}.hdf5"
+      path_template: "{catalogs_dir}/survey_coord/{project}_sc_1yr_ddf_{label}.hdf5"
   - FileTemplate:
       name: sc_1yr_wfd
-      path_template: "{catalogs_dir}/reserved/{project}_sc_1yr_wfd.hdf5"
+      path_template: "{catalogs_dir}/survey_coord/{project}_sc_1yr_wfd.hdf5"
   - FileTemplate:
       name: sc_4yr_ddf
-      path_template: "{catalogs_dir}/public/{project}_sc_4yr_ddf_{label}.hdf5"
+      path_template: "{catalogs_dir}/survey_coord/{project}_sc_4yr_ddf_{label}.hdf5"
   - FileTemplate:
       name: sc_4yr_wfd
-      path_template: "{catalogs_dir}/reserved/{project}_sc_4yr_wfd.hdf5"
+      path_template: "{catalogs_dir}/survey_coord/{project}_sc_4yr_wfd.hdf5"
   - FileTemplate:
       name: sc_10yr_ddf
-      path_template: "{catalogs_dir}/public/{project}_sc_10yr_ddf_{label}.hdf5"
+      path_template: "{catalogs_dir}/survey_coord/{project}_sc_10yr_ddf_{label}.hdf5"
   - FileTemplate:
       name: sc_10yr_wfd
-      path_template: "{catalogs_dir}/reserved/{project}_sc_10yr_wfd.hdf5"
+      path_template: "{catalogs_dir}/survey_coord/{project}_sc_10yr_wfd.hdf5"
 
 
 # These describe the selections going from Truth to Reduced catalog

@@ -1,45 +1,20 @@
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "5.,-48.,1.0" --label 00 survey_coord/sc_cardinal.yaml
+rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection gold --flavor cardinal --cone-cut "5.,-48.,1.0" --label 00 survey_coord/sc_cardinal.yaml
 
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "9.,-48.,1.0" --label 01 survey_coord/sc_cardinal.yaml
+rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection gold --flavor cardinal --cone-cut "9.,-48.,1.0" --label 01 survey_coord/sc_cardinal.yaml
 
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "13.,-48.,1.0" --label 02 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "5.,-45.,1.0" --label 03 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "9.,-45.,1.0" --label 04 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "13.,-45.,1.0" --label 05 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "5.,-42.,1.0" --label 06 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "9.,-42.,1.0" --label 07 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "13.,-42.,1.0" --label 08 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_ddf --selection deep --flavor cardinal --cone-cut "11.,-40.,1.0" --label 09 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_1yr_wfd --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_wfd --selection deep --flavor cardinal survey_coord/sc_cardinal.yaml 
+rail-project subsample --catalog-template degraded --file-template sc_1yr_wfd --subsampler-class-name multi_catalog_subsampler --subsample-name sc_1yr_wfd --selection gold --flavor cardinal survey_coord/sc_cardinal.yaml 
 
 
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "5.,-48.,1.0" --label 00 survey_coord/sc_cardinal.yaml
+rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection gold --flavor cardinal --cone-cut "5.,-48.,1.0" --label 00 survey_coord/sc_cardinal.yaml
 
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "9.,-48.,1.0" --label 01 survey_coord/sc_cardinal.yaml
+rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection gold --flavor cardinal --cone-cut "9.,-48.,1.0" --label 01 survey_coord/sc_cardinal.yaml
 
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "13.,-48.,1.0" --label 02 survey_coord/sc_cardinal.yaml
+rail-project subsample --catalog-template degraded --file-template sc_4yr_wfd --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_wfd --selection gold --flavor cardinal survey_coord/sc_cardinal.yaml 
 
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "5.,-45.,1.0" --label 03 survey_coord/sc_cardinal.yaml
 
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "9.,-45.,1.0" --label 04 survey_coord/sc_cardinal.yaml
+rail-project subsample --catalog-template degraded --file-template sc_10yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_10yr_ddf --selection gold --flavor cardinal --cone-cut "5.,-48.,1.0" --label 00 survey_coord/sc_cardinal.yaml
 
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "13.,-45.,1.0" --label 05 survey_coord/sc_cardinal.yaml
+rail-project subsample --catalog-template degraded --file-template sc_10yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_10yr_ddf --selection gold --flavor cardinal --cone-cut "9.,-48.,1.0" --label 01 survey_coord/sc_cardinal.yaml
 
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "5.,-42.,1.0" --label 06 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "9.,-42.,1.0" --label 07 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "13.,-42.,1.0" --label 08 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_4yr_ddf --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_ddf --selection deep --flavor cardinal --cone-cut "11.,-40.,1.0" --label 09 survey_coord/sc_cardinal.yaml
-
-rail-project subsample --catalog-template degraded --file-template sc_4yr_wfd --subsampler-class-name multi_catalog_subsampler --subsample-name sc_4yr_wfd --selection deep --flavor cardinal survey_coord/sc_cardinal.yaml 
+rail-project subsample --catalog-template degraded --file-template sc_10yr_wfd --subsampler-class-name multi_catalog_subsampler --subsample-name sc_10yr_wfd --selection gold --flavor cardinal survey_coord/sc_cardinal.yaml 
 
