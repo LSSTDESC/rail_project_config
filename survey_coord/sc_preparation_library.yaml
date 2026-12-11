@@ -299,33 +299,29 @@ SpecSelections:
       Select: SpecSelection_DESI_ELG_LOP
       Module: rail.creation.degraders.spectroscopic_selections
   - SpecSelection:
-      name: DESI_DEEP
-      Select: SpecSelection_DESI_DEEP
-      Module: rail.creation.degraders.spectroscopic_selections
-  - SpecSelection:
-      name: DESI_DEEP_50_min
+      name: DESI_DEEP_10_hr
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 3000
+        exp_time: 36000
   - SpecSelection:
-      name: DESI_DEEP_70_min
+      name: DESI_DEEP_20_hr
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 4242
+        exp_time: 72000
   - SpecSelection:
-      name: DESI_DEEP_141_min
+      name: DESI_DEEP_40_hr
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 8484
+        exp_time: 144000
   - SpecSelection:
-      name: DESI_DEEP_200_min
+      name: DESI_DEEP_80_hr
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 12000
+        exp_time: 288000
   - SpecSelection:
       name: COSMOS2020
       Select: GaussianSkewtScatterSelector
@@ -355,11 +351,10 @@ Merges:
         DESI_BGS: output_select_lsst_obs_cond_10yr_DESI_BGS_color.pq
         DESI_ELG_LOP: output_select_lsst_obs_cond_10yr_DESI_ELG_LOP_color.pq
         DESI_LRG: output_select_lsst_obs_cond_10yr_DESI_LRG_color.pq
-        DESI_DEEP_50_min: output_select_lsst_obs_cond_10yr_DESI_DEEP_50_min.pq
-        DESI_DEEP_70_min: output_select_lsst_obs_cond_10yr_DESI_DEEP_70_min.pq
-        DESI_DEEP_141_min: output_select_lsst_obs_cond_10yr_DESI_DEEP_141_min.pq
-        DESI_DEEP_200_min: output_select_lsst_obs_cond_10yr_DESI_DEEP_200_min.pq
-        DESI_DEEP: output_select_lsst_obs_cond_10yr_DESI_DEEP.pq
+        DESI_DEEP_10_hr: output_select_lsst_obs_cond_10yr_DESI_DEEP_10_hr.pq
+        DESI_DEEP_20_hr: output_select_lsst_obs_cond_10yr_DESI_DEEP_20_hr.pq
+        DESI_DEEP_40_hr: output_select_lsst_obs_cond_10yr_DESI_DEEP_40_hr.pq
+        DESI_DEEP_80_hr: output_select_lsst_obs_cond_10yr_DESI_DEEP_80_hr.pq
         VVDSf02: output_select_lsst_obs_cond_10yr_VVDSf02.pq
         zCOSMOS: output_select_lsst_obs_cond_10yr_zCOSMOS.pq
         COSMOS: output_select_lsst_obs_cond_10yr_COSMOS2020.pq
@@ -373,11 +368,10 @@ Merges:
         DESI_BGS: output_select_lsst_obs_cond_4yr_DESI_BGS_color.pq
         DESI_ELG_LOP: output_select_lsst_obs_cond_4yr_DESI_ELG_LOP_color.pq
         DESI_LRG: output_select_lsst_obs_cond_4yr_DESI_LRG_color.pq
-        DESI_DEEP_50_min: output_select_lsst_obs_cond_4yr_DESI_DEEP_50_min.pq
-        DESI_DEEP_70_min: output_select_lsst_obs_cond_4yr_DESI_DEEP_70_min.pq
-        DESI_DEEP_141_min: output_select_lsst_obs_cond_4yr_DESI_DEEP_141_min.pq
-        DESI_DEEP_200_min: output_select_lsst_obs_cond_4yr_DESI_DEEP_200_min.pq
-        DESI_DEEP: output_select_lsst_obs_cond_4yr_DESI_DEEP.pq
+        DESI_DEEP_10_hr: output_select_lsst_obs_cond_4yr_DESI_DEEP_10_hr.pq
+        DESI_DEEP_20_hr: output_select_lsst_obs_cond_4yr_DESI_DEEP_20_hr.pq
+        DESI_DEEP_40_hr: output_select_lsst_obs_cond_4yr_DESI_DEEP_40_hr.pq
+        DESI_DEEP_80_hr: output_select_lsst_obs_cond_4yr_DESI_DEEP_80_hr.pq
         VVDSf02: output_select_lsst_obs_cond_4yr_VVDSf02.pq
         zCOSMOS: output_select_lsst_obs_cond_4yr_zCOSMOS.pq
         COSMOS: output_select_lsst_obs_cond_4yr_COSMOS2020.pq
@@ -391,11 +385,10 @@ Merges:
         DESI_BGS: output_select_lsst_obs_cond_1yr_DESI_BGS_color.pq
         DESI_ELG_LOP: output_select_lsst_obs_cond_1yr_DESI_ELG_LOP_color.pq
         DESI_LRG: output_select_lsst_obs_cond_1yr_DESI_LRG_color.pq
-        DESI_DEEP_50_min: output_select_lsst_obs_cond_1yr_DESI_DEEP_50_min.pq
-        DESI_DEEP_70_min: output_select_lsst_obs_cond_1yr_DESI_DEEP_70_min.pq
-        DESI_DEEP_141_min: output_select_lsst_obs_cond_1yr_DESI_DEEP_141_min.pq
-        DESI_DEEP_200_min: output_select_lsst_obs_cond_1yr_DESI_DEEP_200_min.pq
-        DESI_DEEP: output_select_lsst_obs_cond_1yr_DESI_DEEP.pq
+        DESI_DEEP_10_hr: output_select_lsst_obs_cond_1yr_DESI_DEEP_10_hr.pq
+        DESI_DEEP_20_hr: output_select_lsst_obs_cond_1yr_DESI_DEEP_20_hr.pq
+        DESI_DEEP_40_hr: output_select_lsst_obs_cond_1yr_DESI_DEEP_40_hr.pq
+        DESI_DEEP_80_hr: output_select_lsst_obs_cond_1yr_DESI_DEEP_80_hr.pq
         VVDSf02: output_select_lsst_obs_cond_1yr_VVDSf02.pq
         zCOSMOS: output_select_lsst_obs_cond_1yr_zCOSMOS.pq
         COSMOS: output_select_lsst_obs_cond_1yr_COSMOS2020.pq
@@ -429,7 +422,7 @@ Subsamples:
           mag_err_band_name_template: "mag_{band}_lsst_err"
           cuts:
             - ['mag_i_lsst', '<', 26.0]
-          extra_cols: ['redshift', 'redshift_manyband', 'ra', 'dec', 'DEEP2_LSST', 'DESI_BGS', 'DESI_DEEP', 'DESI_DEEP_50_min', 'DESI_DEEP_70_min', 'DESI_DEEP_141_min', 'DESI_DEEP_200_min', 'DESI_ELG_LOP', 'DESI_LRG', 'VVDSf02', 'zCOSMOS', 'COSMOS']
+          extra_cols: ['redshift', 'redshift_manyband', 'ra', 'dec', 'DEEP2_LSST', 'DESI_BGS', 'DESI_DEEP_10_hr', 'DESI_DEEP_20_hr', 'DESI_DEEP_40_hr', 'DESI_DEEP_80_hr', 'DESI_ELG_LOP', 'DESI_LRG', 'VVDSf02', 'zCOSMOS', 'COSMOS']
         roman:
           basename: output_deredden_roman_medium.pq
           bands: ['Y', 'J', 'H']
@@ -471,7 +464,7 @@ Subsamples:
           mag_err_band_name_template: "mag_{band}_lsst_err"
           cuts:
             - ['mag_i_lsst', '<', 26.0]
-          extra_cols: ['redshift', 'redshift_manyband', 'ra', 'dec', 'DEEP2_LSST', 'DESI_BGS', 'DESI_DEEP', 'DESI_DEEP_50_min', 'DESI_DEEP_70_min', 'DESI_DEEP_141_min', 'DESI_DEEP_200_min', 'DESI_ELG_LOP', 'DESI_LRG', 'VVDSf02', 'zCOSMOS', 'COSMOS']
+          extra_cols: ['redshift', 'redshift_manyband', 'ra', 'dec', 'DEEP2_LSST', 'DESI_BGS', 'DESI_DEEP_10_hr', 'DESI_DEEP_20_hr', 'DESI_DEEP_40_hr', 'DESI_DEEP_80_hr', 'DESI_ELG_LOP', 'DESI_LRG', 'VVDSf02', 'zCOSMOS', 'COSMOS']
         roman:
           basename: output_deredden_roman_medium.pq
           bands: ['Y', 'J', 'H']
@@ -513,7 +506,7 @@ Subsamples:
           mag_err_band_name_template: "mag_{band}_lsst_err"
           cuts:
             - ['mag_i_lsst', '<', 26.0]
-          extra_cols: ['redshift', 'redshift_manyband', 'ra', 'dec', 'DEEP2_LSST', 'DESI_BGS', 'DESI_DEEP', 'DESI_DEEP_50_min', 'DESI_DEEP_70_min', 'DESI_DEEP_141_min', 'DESI_DEEP_200_min', 'DESI_ELG_LOP', 'DESI_LRG', 'VVDSf02', 'zCOSMOS', 'COSMOS']
+          extra_cols: ['redshift', 'redshift_manyband', 'ra', 'dec', 'DEEP2_LSST', 'DESI_BGS', 'DESI_DEEP_10_hr', 'DESI_DEEP_20_hr', 'DESI_DEEP_40_hr', 'DESI_DEEP_80_hr', 'DESI_ELG_LOP', 'DESI_LRG', 'VVDSf02', 'zCOSMOS', 'COSMOS']
         roman:
           basename: output_deredden_roman_medium.pq
           bands: ['Y', 'J', 'H']
