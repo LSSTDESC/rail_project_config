@@ -303,25 +303,25 @@ SpecSelections:
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 36000 
+        exp_time: 36000
   - SpecSelection:
       name: DESI_DEEP_20_hr
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 72000 
+        exp_time: 72000
   - SpecSelection:
       name: DESI_DEEP_40_hr
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 144000 
+        exp_time: 144000
   - SpecSelection:
       name: DESI_DEEP_80_hr
       Select: SpecSelection_DESI_DEEP
       Module: rail.creation.degraders.spectroscopic_selections
       Overrides:
-        exp_time: 288000 
+        exp_time: 288000
   - SpecSelection:
       name: COSMOS2020
       Select: GaussianSkewtScatterSelector
