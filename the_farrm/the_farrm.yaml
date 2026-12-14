@@ -15,12 +15,12 @@ Project:
   CommonPaths:
     parent: the_farrm
     project: the_farrm
-    root: /Users/echarles/pz
+    root: "{PZ_BASE_AREA}"
     scratch_root: "{root}"
     catalogs_dir: "{root}/data"
 
   Baseline:
-    catalog_tag: the_farrm
+    catalog_tag: rubin
     pipelines: ['all']
     file_aliases:  # Set the training and test files
       test: test_file

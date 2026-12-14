@@ -57,7 +57,7 @@ CatalogTags:
       mag_column_template: "mag_{band}_lsst"
       mag_err_column_template: "mag_err_{band}_lsst"
       filter_template: "lsstcam_{band}"
-      band_list: ['u', 'g', 'r', 'i', 'z', 'y', 'Y']  # 'J', 'H']
+      band_list: ['u', 'g', 'r', 'i', 'z', 'y', 'H']  # 'J', 'H']
       bands:
         u:
           mag_limit: 26.4
@@ -71,18 +71,18 @@ CatalogTags:
           mag_limit: 25.8
         y:
           mag_limit: 24.6
-        Y:
-          filter: roman_Y106
-          mag_column_name: "mag_Y_roman"
-          mag_err_column_name: "mag_err_Y_roman"
-          mag_limit: 26.5
+#        H:
+#          filter: roman_Y106
+#          mag_column_name: "mag_Y_roman"
+#          mag_err_column_name: "mag_err_Y_roman"
+#          mag_limit: 26.5
 #        J:
 #          filter: roman_J129
 #          mag_column_name: "mag_J_roman"
 #          mag_err_column_name: "mag_err_J_roman"
 #          mag_limit: 26.5
-#        H:
-#          filter: roman_H158
-#          mag_column_name: "mag_H_roman"
-#          mag_err_column_name: "mag_err_H_roman"
-#          mag_limit: 26.5
+        H:
+          filter: roman_H158
+          mag_column_name: "mag_H_roman"
+          mag_err_column_name: "mag_err_H_roman"
+          mag_limit: 26.5
