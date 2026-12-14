@@ -1,0 +1,62 @@
+Bands:
+  - Band:
+      name: lsstcam_u
+      a_env: 4.81
+  - Band:
+      name: lsstcam_g
+      a_env: 3.64
+  - Band:
+      name: lsstcam_r
+      a_env: 2.70
+  - Band:
+      name: lsstcam_i
+      a_env: 2.06
+  - Band:
+      name: lsstcam_z
+      a_env: 1.58
+  - Band:
+      name: lsstcam_y
+      a_env: 1.31
+  - Band:
+      name: roman_F184
+      a_env: 0.47
+  - Band:
+      name: roman_H158
+      a_env: 0.60
+  - Band:
+      name: roman_J129
+      a_env: 0.83
+  - Band:
+      name: roman_Y106
+      a_env: 1.14
+
+CatalogTags:
+  - CatalogTag:
+      # This is for the cosmos field
+      name: "cosmos"
+      mag_column_template: "gaap10_flux_{band}"
+      mag_err_column_template: "gaap10_fluxErr_{band}"
+      filter_template: "lsstcam_{band}"
+      band_list: ['u', 'g', 'r', 'i', 'z', 'y', 'Y', 'J', 'H']
+      bands:
+        u:
+          mag_limit: 26.4
+        g:
+          mag_limit: 27.8
+        r:
+          mag_limit: 27.1
+        i:
+          mag_limit: 26.7
+        z:
+          mag_limit: 25.8
+        y:
+          mag_limit: 24.6
+        Y:
+          filter: roman_Y106
+          mag_limit: 26.5
+        J:
+          filter: roman_J129
+          mag_limit: 26.5
+        H:
+          filter: roman_H158
+          mag_limit: 26.5
