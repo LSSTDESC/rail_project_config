@@ -31,10 +31,9 @@ Project:
           algorithms: ['fzboost', 'knn', 'gpz', 'bpz', 'dnf', 'tpz']
 
   Flavors:
-
     - Flavor:
-        name: cosmos
-	catalog_tag: cosmos
+        name: rubin
+        catalog_tag: rubin
         pipeline_overrides:
           default:
             kwargs:
@@ -57,11 +56,49 @@ Project:
             inform_bpz:
               nt_array: [7, 57, 72]
               output_hdfn: true
-              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158'] 
+              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y']
             estimate_bpz:
               no_prior: false
               madau_flag: 'yes'
-              filter_list:  ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158']
+              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y']
+              spectra_file: 'cosmossedswdust136.list'
+              zp_errors:
+                - 0.03
+                - 0.03
+                - 0.03
+                - 0.03
+                - 0.03
+                - 0.03
+    - Flavor:
+        name: cosmos
+        catalog_tag: cosmos
+        pipeline_overrides:
+          default:
+            kwargs:
+              algorithms: ['fzboost', 'knn', 'gpz', 'bpz', 'dnf', 'tpz']
+          pz:
+            inform_knn:
+              nneigh_max: 10
+            inform_gpz:
+              gpz_method: 'VD'
+            inform_tpz:
+              tree_strategy: 'sklearn'
+              nrandom: 20
+              ntrees: 40
+              sigmafactor: 1
+              minleaf: 2
+            inform_fzboost:
+              max_basis: 50
+              nsharp: 30
+              nbump: 40
+            inform_bpz:
+              nt_array: [7, 57, 72]
+              output_hdfn: true
+              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158']
+            estimate_bpz:
+              no_prior: false
+              madau_flag: 'yes'
+              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158']
               spectra_file: 'cosmossedswdust136.list'
               zp_errors:
                 - 0.03
@@ -73,7 +110,7 @@ Project:
                 - 0.03
     - Flavor:
         name: edfs
-	catalog_tag: cosmos	
+        catalog_tag: cosmos
         pipeline_overrides:
           default:
             kwargs:
@@ -96,11 +133,11 @@ Project:
             inform_bpz:
               nt_array: [7, 57, 72]
               output_hdfn: true
-              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158'] 
+              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158']
             estimate_bpz:
               no_prior: false
               madau_flag: 'yes'
-              filter_list:  ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158']
+              filter_list: ['lsstcam_u', 'lsstcam_g', 'lsstcam_r', 'lsstcam_i', 'lsstcam_z', 'lsstcam_y', 'roman_H158']
               spectra_file: 'cosmossedswdust136.list'
               zp_errors:
                 - 0.03
@@ -110,4 +147,3 @@ Project:
                 - 0.03
                 - 0.03
                 - 0.03
-
