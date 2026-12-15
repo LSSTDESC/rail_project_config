@@ -89,8 +89,8 @@ def combine(scenario: str, out_path: str) -> None:
     is_selected_spec_pencil = is_selected_vvds | is_selected_zcosmos | is_selected_deep2
     is_selected_cosmos = (is_in_region_cosmos & ddf_00['COSMOS'])
     is_desi_wide = ddf_00['DESI_BGS'] | ddf_00['DESI_ELG_LOP'] | ddf_00['DESI_LRG']
-    keep_for_spec_data_excl_desi_deep = is_selected_spec_pencil  | is_selected_cosmos | is_desi_wide # | (is_deep & is_in_region_deep
-    keep_for_spec_data_excl_desi_deep_nocos = is_selected_spec_pencil  | is_desi_wide # | (is_deep & is_in_region_deep
+    keep_for_spec_data_excl_desi_deep = is_selected_spec_pencil  | is_selected_cosmos #| is_desi_wide # | (is_deep & is_in_region_deep
+    keep_for_spec_data_excl_desi_deep_nocos = is_selected_spec_pencil  #| is_desi_wide # | (is_deep & is_in_region_deep
     ddf_00["vvds_flag"] = is_selected_vvds
     ddf_00["zcosmos_flag"]  = is_selected_zcosmos
     ddf_00["deep2_flag"] = is_selected_deep2
@@ -103,6 +103,10 @@ def combine(scenario: str, out_path: str) -> None:
     spec_nodesi_file = out_path.replace('deep', "spec_nodesi")
     specdat = {col: ddf_00[col][keep_for_spec_data_excl_desi_deep_nocos] for col in ddf_00.keys()}
     tables_io.write(specdat, spec_nodesi_file)
+
+    spec_pencil_file = out_path.replace("deep", "spec_pencil")
+    pencildat = {col: ddf_00[col][is_selected_spec_pencil] for col in ddf_00.keys()}
+    tables_io.write(pencildat, spec_pencil_file)
     
     vvds_check = select_rows(ddf_00, is_in_region_vvds)
     vvds_check_area = catalog_area(vvds_check['ra'], vvds_check['dec'], 1024)
@@ -131,7 +135,7 @@ def combine(scenario: str, out_path: str) -> None:
     # print(len(is_selected_spec_pencil), len(is_desi_wide),
     #       len(spec_data_excl_desi_deep['redshift']),
     #       len(spec_data_excl_desi_deep['redshift_manyband']))
-    redshift_best_excl_desi_deep = np.where(is_selected_spec_pencil | is_desi_wide,
+    redshift_best_excl_desi_deep = np.where(is_selected_spec_pencil, #| is_desi_wide,
                                             ddf_00['redshift'],
                                             ddf_00['redshift_manyband'])
     ddf_00['redshift_best'] = redshift_best_excl_desi_deep

@@ -64,13 +64,13 @@ def main(scenario: str, out_path: str) -> None:
     difficult to get a specz for in the sample
     """
 
-    #output_yr_chunks and output_years are tied together!
-    output_yr_chunks = np.array([0, 1, 3, 7, 15], dtype=int)
-    output_years = ["5yr", "10yr", "20yr", "40yr", "80yr"]
+    #output_yr_chunks and output_hours are tied together!
+    output_hr_chunks = np.array([1, 7, 15], dtype=int)
+    output_hours = ["10hr", "40hr", "80hr"]
     # set up outfile names
-    spec_outfiles = list([out_path.replace('placehold', f'DESIDEEP_Sam_{suffix}.hdf5') for suffix in output_years])
+    spec_outfiles = list([out_path.replace('placehold', f'DESI_Deep_Sam_{suffix}.hdf5') for suffix in output_hours])
     print(spec_outfiles)
-    big_outfiles = list([out_path.replace('placehold', f'ALLSPEC_with_DESIDEEP_Sam_{suffix}.hdf5') for suffix in output_years])
+    big_outfiles = list([out_path.replace('placehold', f'spec_with_DESIDEEP_Sam_{suffix}.hdf5') for suffix in output_hours])
     print(big_outfiles)
     
     other_specfile = out_path.replace("placehold", "spec_nodesi_combined_v3.hdf5")
@@ -167,15 +167,15 @@ def main(scenario: str, out_path: str) -> None:
 
         if not os.path.exists(out_path):
             os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        if i in output_yr_chunks:
-            pos = np.searchsorted(output_yr_chunks, i)
+        if i in output_hr_chunks:
+            pos = np.searchsorted(output_hr_chunks, i)
             tmpoutfile = spec_outfiles[pos]
             # tables_io.write(keep, f"DESIDEEP_{hrchunk}_success.hdf5")
             # Pretty sure this is the double the number it should be
             # given the 20k in two fields, so only write half
-            tables_io.write(keep[::2], tmpoutfile)
+            tables_io.write(keep, tmpoutfile)
             # combine with other spec for final output
-            bigfile = pd.concat([keep[::2], odf])
+            bigfile = pd.concat([keep, odf])
             tmpbigname = big_outfiles[pos]
             tables_io.write(bigfile, tmpbigname)
             
