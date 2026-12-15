@@ -173,9 +173,9 @@ def main(scenario: str, out_path: str) -> None:
             # tables_io.write(keep, f"DESIDEEP_{hrchunk}_success.hdf5")
             # Pretty sure this is the double the number it should be
             # given the 20k in two fields, so only write half
-            tables_io.write(keep, tmpoutfile)
+            tables_io.write(keep[::2], tmpoutfile)
             # combine with other spec for final output
-            bigfile = pd.concat([keep, odf])
+            bigfile = pd.concat([keep[::2], odf])
             tmpbigname = big_outfiles[pos]
             tables_io.write(bigfile, tmpbigname)
             

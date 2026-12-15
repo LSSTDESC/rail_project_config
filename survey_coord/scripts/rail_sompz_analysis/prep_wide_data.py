@@ -11,10 +11,10 @@ import os
 import numpy as np
 import tables_io
 
-from preprocess import fix_nondetections
+from preprocess import fix_nondetections, make_goldcut
 
 PUBLIC_DIR = "/global/cfs/projectdirs/lsst/groups/PZ/data/survey_coord"
-
+APPLY_GOLDCUT = True
 
 def clean(scenario: str, out_path: str) -> None:
     if os.path.exists(out_path):
@@ -23,6 +23,8 @@ def clean(scenario: str, out_path: str) -> None:
 
     data = tables_io.read(f"{PUBLIC_DIR}/survey_coord_sc_{scenario}_wfd.hdf5")
     cleaned = fix_nondetections(data)
+    if APPLY_GOLDCUT:
+        cleaned = make_goldcut(cleaned, 'mag_i_lsst', 25.3)
     # SOMPZnz_fast's use_bin_conditioning path requires an overlap_weight
     # column (a DES-style deep/wide overlap-region weight); this data has no
     # such concept, so every object gets full weight (1.0), matching this

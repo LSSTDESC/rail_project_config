@@ -12,10 +12,12 @@ import healpy as hp
 import astropy.units as u
 from astropy.coordinates import SkyCoord, UnitSphericalRepresentation
 
-from preprocess import fix_nondetections
+from preprocess import fix_nondetections, make_goldcut
 
 PUBLIC_DIR = "/global/cfs/projectdirs/lsst/groups/PZ/data/survey_coord"
 N_DDF_FILES = 2
+APPLY_GOLDCUT = True
+
 
 def catalog_area(ra, dec, nside=4096):
     pix = hp.ang2pix(nside, ra, dec, lonlat=True)
@@ -52,6 +54,8 @@ def combine(scenario: str, out_path: str) -> None:
     common_cols = set.intersection(*(set(s.keys()) for s in files))
     combined = {col: np.concatenate([s[col] for s in files]) for col in common_cols}
     combined = fix_nondetections(combined)
+    if APPLY_GOLDCUT:
+        combined = make_goldcut(combined, 'mag_i_lsst', 25.3)
     if not os.path.exists(out_path):
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
         tables_io.write(combined, out_path)
@@ -89,8 +93,8 @@ def combine(scenario: str, out_path: str) -> None:
     is_selected_spec_pencil = is_selected_vvds | is_selected_zcosmos | is_selected_deep2
     is_selected_cosmos = (is_in_region_cosmos & ddf_00['COSMOS'])
     is_desi_wide = ddf_00['DESI_BGS'] | ddf_00['DESI_ELG_LOP'] | ddf_00['DESI_LRG']
-    keep_for_spec_data_excl_desi_deep = is_selected_spec_pencil  | is_selected_cosmos #| is_desi_wide # | (is_deep & is_in_region_deep
-    keep_for_spec_data_excl_desi_deep_nocos = is_selected_spec_pencil  #| is_desi_wide # | (is_deep & is_in_region_deep
+    keep_for_spec_data_excl_desi_deep = is_selected_spec_pencil  | is_selected_cosmos | is_desi_wide # | (is_deep & is_in_region_deep
+    keep_for_spec_data_excl_desi_deep_nocos = is_selected_spec_pencil | is_desi_wide # | (is_deep & is_in_region_deep
     ddf_00["vvds_flag"] = is_selected_vvds
     ddf_00["zcosmos_flag"]  = is_selected_zcosmos
     ddf_00["deep2_flag"] = is_selected_deep2
@@ -102,11 +106,9 @@ def combine(scenario: str, out_path: str) -> None:
     #spit out the spec data except desideep
     spec_nodesi_file = out_path.replace('deep', "spec_nodesi")
     specdat = {col: ddf_00[col][keep_for_spec_data_excl_desi_deep_nocos] for col in ddf_00.keys()}
+    if APPLY_GOLDCUT:
+        specdat = make_goldcut(specdat, 'mag_i_lsst', 25.3)
     tables_io.write(specdat, spec_nodesi_file)
-
-    spec_pencil_file = out_path.replace("deep", "spec_pencil")
-    pencildat = {col: ddf_00[col][is_selected_spec_pencil] for col in ddf_00.keys()}
-    tables_io.write(pencildat, spec_pencil_file)
     
     vvds_check = select_rows(ddf_00, is_in_region_vvds)
     vvds_check_area = catalog_area(vvds_check['ra'], vvds_check['dec'], 1024)
@@ -143,6 +145,8 @@ def combine(scenario: str, out_path: str) -> None:
     # spec_data_excl_desi_deep['redshift_best'] = redshift_best_excl_desi_deep
     outfile_spec_excl_desi_deep = out_path.replace('deep', f'spec')
     print(outfile_spec_excl_desi_deep)
+    if APPLY_GOLDCUT:
+        spec_data_excl_desi_deep = make_goldcut(spec_data_excl_desi_deep, 'mag_i_lsst', 25.3)
     tables_io.write(spec_data_excl_desi_deep, outfile_spec_excl_desi_deep)
 
     for i, is_desi_deep in enumerate([ddf_00[f'DESI_DEEP{suffix}'] for suffix in desi_deep_suffixes]):
@@ -159,6 +163,8 @@ def combine(scenario: str, out_path: str) -> None:
         spec_data_incl_desi_deep = select_rows(ddf_00, keep_for_spec_data_incl_desi_deep)
         outfile_spec_incl_desi_deep = spec_outfiles[i]
         print(outfile_spec_incl_desi_deep)
+        if APPLY_GOLDCUT:
+            spec_data_incl_desi_deep = make_goldcut(spec_data_incl_desi_deep, 'mag_i_lsst', 25.3)
         tables_io.write(spec_data_incl_desi_deep, outfile_spec_incl_desi_deep)
 
 if __name__ == "__main__":

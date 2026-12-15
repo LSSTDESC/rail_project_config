@@ -49,3 +49,16 @@ def fix_nondetections(table: dict) -> dict:
             out[col] = mag
             out[err_col] = err
     return out
+
+
+def make_goldcut(table: dict, magcol: str, maglim: float) -> dict:
+    """return just the i<25.3 portion of a dict
+    """
+    if magcol not in list(table):
+        raise ValueError(f"column {magcol} not in dict")
+    out = {}
+    mask = table[magcol] < maglim
+    for col in list(table):
+        out[col] = table[col][mask]
+
+    return out
