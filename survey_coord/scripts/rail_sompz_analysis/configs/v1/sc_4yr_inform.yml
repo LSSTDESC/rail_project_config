@@ -1,0 +1,24 @@
+output_dir: run/sc_4yr
+log_dir: run/sc_4yr
+resume: true
+config: configs/v1/sc_4yr_inform_config.yml
+modules: rail
+inputs:
+  input_deep_data: run/sc_4yr/deep_combined_v3.hdf5
+  input_wide_data: run/sc_4yr/wide_combined.hdf5
+stages:
+- name: som_deep_informer
+  classname: SOMPZInformer
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    model: model_som_deep_informer
+    input_data: input_deep_data
+- name: som_wide_informer
+  classname: SOMPZInformer
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    model: model_som_wide_informer
+    input_data: input_wide_data
+site:
+  max_threads: 4
+  name: local

@@ -1,0 +1,41 @@
+output_dir: run/sc_4yr
+log_dir: run/sc_4yr
+resume: true
+config: configs/v1/sc_4yr_estimate_config.yml
+modules: rail
+inputs:
+  deep_model: run/sc_4yr/model_deep.pkl
+  wide_model: run/sc_4yr/model_wide.pkl
+  input_deep_data: run/sc_4yr/deep_combined.hdf5
+  input_wide_data: run/sc_4yr/wide_combined.hdf5
+stages:
+- name: som_deepdeep_estimator
+  classname: SOMPZEstimatorDeep
+  threads_per_process: 32
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_deep_data
+    assignment: assignment_deepdeep
+- name: som_deepwide_estimator
+  classname: SOMPZEstimatorWide
+  threads_per_process: 32
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_deep_data
+    assignment: assignment_deepwide
+- name: som_widewide_estimator
+  classname: SOMPZEstimatorWide
+  threads_per_process: 32
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_wide_data
+    assignment: assignment_widewide
+- name: pcchat_stage
+  classname: SOMPZPc_chat
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    cell_deep_balrog_data: assignment_deepdeep
+    cell_wide_balrog_data: assignment_deepwide
+    pc_chat: pc_chat
+site:
+  name: nersc-batch

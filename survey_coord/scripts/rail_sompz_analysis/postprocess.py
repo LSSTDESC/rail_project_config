@@ -46,5 +46,5 @@ if __name__ == "__main__":
     parser.add_argument("--submit-dir", default=".")
     args = parser.parse_args()
     run_dir = args.run_dir or f"run/sc_{args.scenario}"
-    variant_dir = args.variant_dir or f"{run_dir}/spec{args.suffix}_combined_v2"
+    variant_dir = args.variant_dir or f"{run_dir}/spec{args.suffix}_combined_v3"
     postprocess(args.scenario, args.suffix, run_dir, variant_dir, args.submit_dir)

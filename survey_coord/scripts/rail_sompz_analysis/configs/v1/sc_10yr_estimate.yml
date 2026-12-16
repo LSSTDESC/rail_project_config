@@ -1,0 +1,86 @@
+output_dir: run/sc_10yr
+log_dir: run/sc_10yr
+resume: true
+config: configs/sc_10yr_estimate_config.yml
+modules: rail
+inputs:
+  deep_model: run/sc_10yr/model_deep.pkl
+  wide_model: run/sc_10yr/model_wide.pkl
+  input_spec_data: run/sc_10yr/deep_combined_v3.hdf5
+  input_deep_data: run/sc_10yr/deep_combined_v3.hdf5
+  input_wide_data: run/sc_10yr/wide_combined.hdf5
+stages:
+- name: som_deepdeep_estimator
+  classname: SOMPZEstimatorDeep
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_deep_data
+    assignment: assignment_deepdeep
+- name: som_deepwide_estimator
+  classname: SOMPZEstimatorWide
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_deep_data
+    assignment: assignment_deepwide
+- name: som_deepspec_estimator
+  classname: SOMPZEstimatorDeep
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_spec_data
+    assignment: assignment_deepspec
+- name: som_widewide_estimator
+  classname: SOMPZEstimatorWide
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_wide_data
+    assignment: assignment_widewide
+- name: som_widespec_estimator
+  classname: SOMPZEstimatorWide
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_spec_data
+    assignment: assignment_widespec
+- name: som_pzc_stage
+  classname: SOMPZPzc
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    spec_data: input_spec_data
+    cell_deep_spec_data: assignment_deepspec
+    pz_c: pz_c
+- name: pcchat_stage
+  classname: SOMPZPc_chat
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    cell_deep_balrog_data: assignment_deepdeep
+    cell_wide_balrog_data: assignment_deepwide
+    pc_chat: pc_chat
+- name: sompz_tomobin
+  classname: SOMPZTomobin
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    spec_data: input_spec_data
+    cell_deep_spec_data: assignment_deepspec
+    cell_wide_spec_data: assignment_widespec
+    balrog_data: input_deep_data
+    cell_deep_balrog_data: assignment_deepdeep
+    cell_wide_balrog_data: assignment_deepwide
+    cell_wide_wide_data: assignment_widewide
+    pz_c: pz_c
+    pc_chat: pc_chat
+    tomo_bins_wide: tomo_bins_wide
+- name: sompz_nz
+  classname: SOMPZnz_fast
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    spec_data: input_spec_data
+    cell_deep_spec_data: assignment_deepspec
+    cell_wide_spec_data: assignment_widespec
+    cell_wide_wide_data: assignment_widewide
+    wide_data: input_wide_data
+    tomo_bins_wide: tomo_bins_wide
+    pz_c: pz_c
+    pc_chat: pc_chat
+    nz: nz
+site:
+  max_threads: 4
+  name: local

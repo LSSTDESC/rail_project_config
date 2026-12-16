@@ -1,0 +1,80 @@
+som_deepdeep_estimator: &deep_estimator_params
+  hdf5_groupname: ''
+  redshift_col: redshift
+  inputs: &deep_inputs
+  - mag_u_lsst
+  - mag_g_lsst
+  - mag_r_lsst
+  - mag_i_lsst
+  - mag_z_lsst
+  - mag_Y_roman
+  - mag_J_roman
+  - mag_H_roman
+  input_errs: &deep_input_errs
+  - mag_u_lsst_err
+  - mag_g_lsst_err
+  - mag_r_lsst_err
+  - mag_i_lsst_err
+  - mag_z_lsst_err
+  - mag_Y_roman_err
+  - mag_J_roman_err
+  - mag_H_roman_err
+  zero_points: &deep_zero_points [30, 30, 30, 30, 30, 30, 30, 30]
+  som_shape: &deep_som_shape [32, 32]
+  som_minerror: 0.0001
+  som_wrap: false
+  som_take_log: true
+  convert_to_flux: true
+  set_threshold: true
+  thresh_val: 1.0e-05
+som_deepwide_estimator: &wide_estimator_params
+  hdf5_groupname: ''
+  redshift_col: redshift
+  inputs: &wide_inputs
+  - mag_u_lsst
+  - mag_g_lsst
+  - mag_r_lsst
+  - mag_i_lsst
+  - mag_z_lsst
+  input_errs: &wide_input_errs
+  - mag_u_lsst_err
+  - mag_g_lsst_err
+  - mag_r_lsst_err
+  - mag_i_lsst_err
+  - mag_z_lsst_err
+  zero_points: &wide_zero_points [30, 30, 30, 30, 30]
+  som_shape: &wide_som_shape [32, 32]
+  som_minerror: 0.0001
+  som_wrap: false
+  som_take_log: true
+  convert_to_flux: true
+  set_threshold: true
+  thresh_val: 1.0e-05
+som_deepspec_estimator: *deep_estimator_params
+som_widewide_estimator: *wide_estimator_params
+som_widespec_estimator: *wide_estimator_params
+som_pzc_stage:
+  redshift_col: &redshift_col redshift
+  deep_groupname: ''
+  bin_edges: &bin_edges [0.0, 0.340136, 0.51417369, 0.675139, 0.85570544, 2.35]
+  zbins_min: &zbins_min 0.0
+  zbins_max: &zbins_max 2.35
+  zbins_dz: &zbins_dz 0.01
+  overlap_weighted_pzc: false
+pcchat_stage: {}
+sompz_tomobin:
+  redshift_col: *redshift_col
+  bin_edges: *bin_edges
+  zbins_min: *zbins_min
+  zbins_max: *zbins_max
+  zbins_dz: *zbins_dz
+  overlap_weighted: false
+sompz_nz:
+  redshift_col: *redshift_col
+  bin_edges: *bin_edges
+  zbins_min: *zbins_min
+  zbins_max: *zbins_max
+  zbins_dz: *zbins_dz
+  overlap_weighted_pchat: false
+  overlap_weighted_pzc: false
+  use_bin_conditioning: true

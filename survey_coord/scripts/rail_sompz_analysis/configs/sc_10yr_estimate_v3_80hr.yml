@@ -1,0 +1,66 @@
+output_dir: run/sc_10yr/spec_80hr_combined_v3
+log_dir: run/sc_10yr/spec_80hr_combined_v3
+resume: true
+config: configs/v1/sc_10yr_estimate_config.yml
+modules: rail
+inputs:
+  deep_model: run/sc_10yr/model_deep.pkl
+  wide_model: run/sc_10yr/model_wide.pkl
+  input_spec_data: run/sc_10yr/spec_with_DESIDeep_Sam_80hr.hdf5
+  input_deep_data: run/sc_10yr/deep_combined_v3.hdf5
+  input_wide_data: run/sc_10yr/wide_combined.hdf5
+  assignment_deepdeep: run/sc_10yr/assignment_deepdeep.hdf5
+  assignment_deepwide: run/sc_10yr/assignment_deepwide.hdf5
+  assignment_widewide: run/sc_10yr/assignment_widewide.hdf5
+  pc_chat: run/sc_10yr/pc_chat.hdf5
+stages:
+- name: som_deepspec_estimator
+  classname: SOMPZEstimatorDeep
+  threads_per_process: 4
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_spec_data
+    assignment: assignment_deepspec
+- name: som_widespec_estimator
+  classname: SOMPZEstimatorWide
+  threads_per_process: 4
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    data: input_spec_data
+    assignment: assignment_widespec
+- name: som_pzc_stage
+  classname: SOMPZPzc
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    spec_data: input_spec_data
+    cell_deep_spec_data: assignment_deepspec
+    pz_c: pz_c
+- name: sompz_tomobin
+  classname: SOMPZTomobin
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    spec_data: input_spec_data
+    cell_deep_spec_data: assignment_deepspec
+    cell_wide_spec_data: assignment_widespec
+    balrog_data: input_deep_data
+    cell_deep_balrog_data: assignment_deepdeep
+    cell_wide_balrog_data: assignment_deepwide
+    cell_wide_wide_data: assignment_widewide
+    pz_c: pz_c
+    pc_chat: pc_chat
+    tomo_bins_wide: tomo_bins_wide
+- name: sompz_nz
+  classname: SOMPZnz_fast
+  module_name: rail.estimation.algos.sompz
+  aliases:
+    spec_data: input_spec_data
+    cell_deep_spec_data: assignment_deepspec
+    cell_wide_spec_data: assignment_widespec
+    cell_wide_wide_data: assignment_widewide
+    wide_data: input_wide_data
+    tomo_bins_wide: tomo_bins_wide
+    pz_c: pz_c
+    pc_chat: pc_chat
+    nz: nz
+site:
+  name: local
