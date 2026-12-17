@@ -6,7 +6,7 @@ modules: rail
 inputs:
   deep_model: run/sc_4yr/model_deep.pkl
   wide_model: run/sc_4yr/model_wide.pkl
-  input_spec_data: run/sc_4yr/spec_nodesi_nodesiwide_combined_v3.hdf5
+  input_spec_data: run/sc_4yr/spec_nodesi_combined_v3.hdf5
   input_deep_data: run/sc_4yr/deep_combined_v3.hdf5
   input_wide_data: run/sc_4yr/wide_combined.hdf5
   assignment_deepdeep: run/sc_4yr/assignment_deepdeep.hdf5
